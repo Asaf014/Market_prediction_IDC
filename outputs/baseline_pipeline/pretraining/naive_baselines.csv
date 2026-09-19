@@ -1,0 +1,3 @@
+strategy,accuracy
+always_predict_up,0.5193741670990122
+predict_same_as_yesterday,0.7911923581652273
