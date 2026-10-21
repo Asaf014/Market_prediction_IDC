@@ -1,0 +1,2 @@
+symbol,date,close,p_sell,p_hold,p_buy,confidence,signal,expected_5d_return_pct,sector
+RELIANCE,2026-08-20,1313.2,0.2370124,0.21708304,0.5459045,0.5459045,Buy,0.569971,Energy
