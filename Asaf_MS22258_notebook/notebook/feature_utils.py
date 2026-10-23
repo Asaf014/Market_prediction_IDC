@@ -265,3 +265,112 @@ def run_inference(bundle, raw_df, only_latest=True):
     if "sector" in df.columns:
         out["sector"] = df["sector"].values
     return out.sort_values("p_buy", ascending=False).reset_index(drop=True)
+
+
+# ---------------------------------------------------------------------------
+# Part 3 additions (the original functions above are unchanged so older
+# bundles keep working)
+# ---------------------------------------------------------------------------
+EXTRA_FEATURES = [
+    "ret_126d", "ret_252d", "mom_12_1", "mom_6_1", "nifty_vs_sma200", "nifty_ret_21d",
+    "breadth_sma50", "breadth_ret5", "ret_126d_xrank", "mom_12_1_xrank",
+    "ret_5d_vs_sector", "ret_21d_vs_sector",
+]
+
+
+def build_features_v2(df):
+    """build_features plus longer momentum, market-regime, breadth and sector-relative features."""
+    df = build_features(df)
+    g = df.groupby("symbol", group_keys=False)
+    for n in (126, 252):
+        df[f"ret_{n}d"] = g["close"].pct_change(n)
+    df["mom_12_1"] = g["close"].shift(21) / g["close"].shift(252) - 1
+    df["mom_6_1"] = g["close"].shift(21) / g["close"].shift(126) - 1
+
+    if "nifty50" in df.columns:
+        nb = df.drop_duplicates("date").sort_values("date").set_index("date")["nifty50"]
+        sma200 = nb.rolling(200, min_periods=100).mean()
+        df["nifty_vs_sma200"] = df["date"].map(nb / sma200 - 1)
+        df["mkt_up"] = (df["nifty_vs_sma200"] > 0).astype(int)
+        df["nifty_ret_21d"] = df["date"].map(nb.pct_change(21))
+
+    if df["symbol"].nunique() > 20:
+        if "close_vs_sma50" in df.columns:
+            df["_pos50"] = (df["close_vs_sma50"] > 0).astype(float)
+            df["breadth_sma50"] = df.groupby("date")["_pos50"].transform("mean")
+            df = df.drop(columns="_pos50")
+        df["_pos5"] = (df["ret_5d"] > 0).astype(float)
+        df["breadth_ret5"] = df.groupby("date")["_pos5"].transform("mean")
+        df = df.drop(columns="_pos5")
+        by_date = df.groupby("date")
+        df["ret_126d_xrank"] = by_date["ret_126d"].rank(pct=True)
+        df["mom_12_1_xrank"] = by_date["mom_12_1"].rank(pct=True)
+        if "sector" in df.columns and df["sector"].nunique() > 1:
+            df["ret_5d_vs_sector"] = df["ret_5d"] - df.groupby(["date", "sector"])["ret_5d"].transform("mean")
+            df["ret_21d_vs_sector"] = df["ret_21d"] - df.groupby(["date", "sector"])["ret_21d"].transform("mean")
+    return df.replace([np.inf, -np.inf], np.nan)
+
+
+def candidate_feature_names_v2(df):
+    base = candidate_feature_names(df)
+    return base + [c for c in EXTRA_FEATURES if c in df.columns and c not in base]
+
+
+def add_relative_label(df, h=5, z_t=0.5, floor=0.005):
+    """Buy/Hold/Sell label on the return in EXCESS of Nifty, scaled by each stock's own volatility.
+
+    Buy  : excess return > z_t * (daily vol * sqrt(h))  and  > floor
+    Sell : excess return < -z_t * (daily vol * sqrt(h)) and  < -floor
+    """
+    df = df.copy()
+    nb = df.drop_duplicates("date").sort_values("date").set_index("date")["nifty50"]
+    df["nifty_fwd_ret"] = df["date"].map(nb.shift(-h) / nb - 1)
+    df["excess_ret"] = df["future_return_5d"] - df["nifty_fwd_ret"]
+    vol_col = "hist_vol_30d" if "hist_vol_30d" in df.columns else "atr_pct"
+    sigma = df[vol_col].clip(lower=0.004)
+    df["z_excess"] = df["excess_ret"] / (sigma * np.sqrt(h))
+    lab = np.where((df["z_excess"] > z_t) & (df["excess_ret"] > floor), "Buy",
+                   np.where((df["z_excess"] < -z_t) & (df["excess_ret"] < -floor), "Sell", "Hold"))
+    lab = pd.Series(lab, index=df.index, dtype=object)
+    lab[df["z_excess"].isna()] = np.nan
+    df["label_rel"] = lab
+    df["y_rel"] = df["label_rel"].map(CLASS_TO_INT)
+    return df
+
+
+def decide(proba, cutoff=0.0):
+    """Buy/Hold/Sell with an abstain rule: a Buy or Sell call below `cutoff` confidence becomes Hold."""
+    pred = proba.argmax(axis=1)
+    conf_raw = proba.max(axis=1)
+    final = pred.copy()
+    abstain = (pred != 1) & (conf_raw < cutoff)
+    final[abstain] = 1
+    conf_final = proba[np.arange(len(proba)), final]
+    return final, conf_final, conf_raw, abstain
+
+
+def predict_bundle_proba(bundle, X):
+    parts = [m.predict_proba(X) * w for m, w in zip(bundle["models"], bundle["weights"])]
+    raw = np.sum(parts, axis=0) / float(sum(bundle["weights"]))
+    return raw, bundle["calibrator"].transform(raw)
+
+
+def run_inference_v3(bundle, raw_df, only_latest=True):
+    """Part-3 bundle inference: blend -> calibrate -> Buy/Hold/Sell + confidence."""
+    df = build_features_v2(raw_df)
+    if only_latest:
+        df = df.sort_values("date").groupby("symbol").tail(1)
+    X = bundle["preprocessor"].transform(df)
+    raw, p = predict_bundle_proba(bundle, X)
+    final, conf_final, conf_raw, abstain = decide(p, bundle["cutoff"])
+    out = pd.DataFrame({
+        "symbol": df["symbol"].values, "date": df["date"].values, "close": df["close"].values,
+        "p_sell": p[:, 0], "p_hold": p[:, 1], "p_buy": p[:, 2],
+        "signal": np.array(CLASS_ORDER, dtype=object)[final],
+        "confidence": conf_final, "top_class_confidence": conf_raw, "abstained": abstain,
+        "net_score": p[:, 2] - p[:, 0],
+    })
+    for c in ("sector", "log_dollar_volume"):
+        if c in df.columns:
+            out[c] = df[c].values
+    return out.sort_values("net_score", ascending=False).reset_index(drop=True)

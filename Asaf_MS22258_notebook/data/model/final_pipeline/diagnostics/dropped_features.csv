@@ -1,0 +1,14 @@
+feature,reason
+news_sentiment_score,missing 100% > 40%
+news_volume,missing 100% > 40%
+in_fo_ban,constant
+has_bulk_deal,constant
+has_block_deal,constant
+has_short_selling,constant
+ema12_vs_ema26,corr > 0.95 with close_vs_sma50
+macd_pct,corr > 0.95 with ema12_vs_ema26
+macd_signal_pct,corr > 0.95 with macd_pct
+roc_10,corr > 0.95 with ret_10d
+dow_jones_ret_1d,corr > 0.95 with sp500_ret_1d
+dow_jones_ret_5d,corr > 0.95 with sp500_ret_5d
+mom_12_1,corr > 0.95 with ret_252d

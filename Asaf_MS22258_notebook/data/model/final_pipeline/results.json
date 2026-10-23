@@ -1,0 +1,184 @@
+{
+  "evaluation": {
+    "validation": {
+      "rows": 180053.0,
+      "macro_f1": 0.24450420048781166,
+      "macro_f1_argmax": 0.24483142143838985,
+      "balanced_acc": 0.3416955723837765,
+      "accuracy": 0.4663626820991597,
+      "log_loss": 1.054620786565282,
+      "brier": 0.633890629011751,
+      "roc_auc_ovr": 0.5575245178977144,
+      "coverage_nonhold_%": 4.182657328675445,
+      "buy_precision_%": 36.96283391405343,
+      "sell_precision_%": 31.074137509175436,
+      "mean_excess_buy_calls_%": 0.5482720136642456,
+      "mean_excess_sell_calls_%": 0.8069233298301697,
+      "mean_daily_IC": 0.038367894864870855,
+      "IC_t_stat": 4.236278319731378,
+      "pct_days_IC>0": 62.26034308779012,
+      "base_majority_f1": 0.2116581819927801,
+      "base_random_f1": 0.3322288477703897,
+      "base_rel_momentum_f1": 0.3219813467482796
+    },
+    "holdout": {
+      "rows": 124710.0,
+      "macro_f1": 0.2210592730692876,
+      "macro_f1_argmax": 0.22127133892531267,
+      "balanced_acc": 0.33511024931962713,
+      "accuracy": 0.47271269344880124,
+      "log_loss": 1.044224242086194,
+      "brier": 0.6281705606109534,
+      "roc_auc_ovr": 0.5716651085073708,
+      "coverage_nonhold_%": 0.8427551920455457,
+      "buy_precision_%": 33.03964757709251,
+      "sell_precision_%": 47.55244755244755,
+      "mean_excess_buy_calls_%": 0.4524005055427551,
+      "mean_excess_sell_calls_%": -0.8828951716423035,
+      "mean_daily_IC": 0.036522467257206384,
+      "IC_t_stat": 3.356011740688806,
+      "pct_days_IC>0": 63.00309597523219,
+      "base_majority_f1": 0.21389607442704786,
+      "base_random_f1": 0.33340294325606346,
+      "base_rel_momentum_f1": 0.32315792882034633
+    }
+  },
+  "ic_all": {
+    "mean_ic": 0.03763964426343454,
+    "t_stat": 5.405933668144442,
+    "pct_pos": 62.553451435552844,
+    "n_days": 1637.0
+  },
+  "quintile_excess_pct": {
+    "holdout": {
+      "0.0": 0.08030930906534195,
+      "1.0": 0.17738308012485504,
+      "2.0": 0.2643146216869354,
+      "3.0": 0.2865351140499115,
+      "4.0": 0.48050349950790405
+    },
+    "validation": {
+      "0.0": 0.2475375086069107,
+      "1.0": 0.25228151679039,
+      "2.0": 0.3204904794692993,
+      "3.0": 0.4577070474624634,
+      "4.0": 0.5896865129470825
+    }
+  },
+  "ic_null_p": 0.0,
+  "selected": [
+    "Model top-10 + market filter",
+    "Trend (price>SMA200, SMA20>SMA50)",
+    "Momentum 12-1 top-20"
+  ],
+  "val_holdout_rank_corr": null,
+  "shuffle_null_p_final": 0.0,
+  "shuffle_null_p_sharpe": 0.0,
+  "mc": {
+    "P(loss over horizon)": {
+      "Block bootstrap": 0.346,
+      "i.i.d. bootstrap": 0.36,
+      "Regime simulation": 0.367,
+      "Vol-clustering (FHS)": 0.241,
+      "Skill uncertainty": 0.373
+    },
+    "median final return": {
+      "Block bootstrap": 0.034,
+      "i.i.d. bootstrap": 0.0352,
+      "Regime simulation": 0.0347,
+      "Vol-clustering (FHS)": 0.0374,
+      "Skill uncertainty": 0.0387
+    },
+    "5th pct final return": {
+      "Block bootstrap": -0.1123,
+      "i.i.d. bootstrap": -0.1153,
+      "Regime simulation": -0.1138,
+      "Vol-clustering (FHS)": -0.0559,
+      "Skill uncertainty": -0.1344
+    },
+    "expected shortfall (worst 5%)": {
+      "Block bootstrap": -0.1413,
+      "i.i.d. bootstrap": -0.151,
+      "Regime simulation": -0.1483,
+      "Vol-clustering (FHS)": -0.0866,
+      "Skill uncertainty": -0.1674
+    },
+    "median max drawdown": {
+      "Block bootstrap": -0.0778,
+      "i.i.d. bootstrap": -0.0748,
+      "Regime simulation": -0.0762,
+      "Vol-clustering (FHS)": -0.0402,
+      "Skill uncertainty": -0.0787
+    },
+    "P(drawdown > 20%)": {
+      "Block bootstrap": 0.008,
+      "i.i.d. bootstrap": 0.014,
+      "Regime simulation": 0.009,
+      "Vol-clustering (FHS)": 0.001,
+      "Skill uncertainty": 0.017
+    },
+    "P(beats equal-weight)": {
+      "Block bootstrap": 0.1705,
+      "i.i.d. bootstrap": 0.1595,
+      "Regime simulation": NaN,
+      "Vol-clustering (FHS)": NaN,
+      "Skill uncertainty": NaN
+    }
+  },
+  "stress": [
+    {
+      "scenario": "costs x0",
+      "total_return_pct": 34.089,
+      "sharpe": 1.232
+    },
+    {
+      "scenario": "costs x0.5",
+      "total_return_pct": 21.298,
+      "sharpe": 0.831
+    },
+    {
+      "scenario": "costs x1",
+      "total_return_pct": 9.715,
+      "sharpe": 0.425
+    },
+    {
+      "scenario": "costs x2",
+      "total_return_pct": -10.269,
+      "sharpe": -0.394
+    },
+    {
+      "scenario": "costs x3",
+      "total_return_pct": -26.646,
+      "sharpe": -1.21
+    },
+    {
+      "scenario": "one-period market shock -10% (beta 0.43)",
+      "total_return_pct": -4.316,
+      "sharpe": NaN
+    },
+    {
+      "scenario": "one-period market shock -20% (beta 0.43)",
+      "total_return_pct": -8.631,
+      "sharpe": NaN
+    },
+    {
+      "scenario": "avg of 5 worst benchmark periods (actual)",
+      "total_return_pct": -1.603,
+      "sharpe": NaN
+    },
+    {
+      "scenario": "benchmark in those same periods",
+      "total_return_pct": -3.632,
+      "sharpe": NaN
+    }
+  ],
+  "verdict": "No statistically reliable edge: the signal is not clearly distinguishable from luck on these tests. That is a legitimate, documented result; the next levers are label design, features, and accumulating the fresh/forward holdout.",
+  "lines": [
+    "Holdout macro F1 0.221 (random baseline 0.333, majority 0.214, relative momentum 0.323)",
+    "Holdout ROC-AUC (one-vs-rest) 0.572; mean daily IC 0.0365 (t = 3.36, 63% of days positive)",
+    "IC shuffle-test p-value over validation + holdout: 0.000",
+    "Headline strategy 'Model top-10 + market filter' on the holdout: return 9.7%, Sharpe 0.42, max drawdown -12.0%, vs equal-weight 45.4%",
+    "Random-pick null: p(random >= observed) = 0.000; deflated Sharpe on validation = 0.74; validation-vs-holdout rank correlation nan",
+    "Monte Carlo (block bootstrap, 1 year): P(loss) 0.35, P(beat equal-weight) 0.17; P(true edge <= 0) 0.24"
+  ]
+}
