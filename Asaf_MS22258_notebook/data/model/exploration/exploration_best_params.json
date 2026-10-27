@@ -1,0 +1,30 @@
+{
+  "label_config": {
+    "name": "z0.50 floor0.5% H10",
+    "mode": "z",
+    "z": 0.5,
+    "floor": 0.005,
+    "H": 10
+  },
+  "strategy": {
+    "topq": 0.1,
+    "span": 1.0,
+    "mom": 0.75,
+    "neutral": false,
+    "mkt": false,
+    "stop": null,
+    "edge": null,
+    "cost": 0.004,
+    "maxw": 0.2
+  },
+  "validation": {
+    "sharpe": 2.1786346134233523,
+    "total_return": 5.810319217120553
+  },
+  "holdout": {
+    "sharpe": 1.2020621252765307,
+    "total_return": 0.7349954815111666
+  },
+  "spearman_validation_vs_holdout": 0.21328271086916353,
+  "settings_tried": 62
+}
