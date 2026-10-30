@@ -1,0 +1,44 @@
+{
+  "scoreboard": {
+    "validation": {
+      "rows": 180465.0,
+      "r2_vs_mean_forecast": -0.012812646906251723,
+      "mae": 0.035031610737849966,
+      "rmse": 0.05238147723236165,
+      "directional_acc": 0.49757016596015846,
+      "mean_daily_ic": 0.005425388982555887,
+      "ic_t_stat": 0.6805821376383048,
+      "pct_days_ic_positive": 52.02127659574468
+    },
+    "holdout": {
+      "rows": 126078.0,
+      "r2_vs_mean_forecast": -5.197029250592067e-05,
+      "mae": 0.030033997190170986,
+      "rmse": 0.042478000472770325,
+      "directional_acc": 0.5008566125731689,
+      "mean_daily_ic": -0.00289326470414471,
+      "ic_t_stat": -0.27125230481333806,
+      "pct_days_ic_positive": 50.638977635782744
+    }
+  },
+  "ic_shuffle_p": 0.142,
+  "chosen_strategy": "top 10",
+  "random_pick_p": 0.218,
+  "monte_carlo": {
+    "P(loss over the year)": 0.3665,
+    "median final return": 0.0957,
+    "5th percentile final return": -0.3161,
+    "expected shortfall (mean of worst 5%)": -0.3892,
+    "median max drawdown": -0.222,
+    "P(drawdown worse than 20%)": 0.5895,
+    "P(beats equal-weight)": 0.355
+  },
+  "lines": [
+    "Holdout R2 vs mean forecast -0.0001; directional accuracy 50.1%",
+    "Holdout mean daily IC -0.0029 (t = -0.27, 51% of days positive); shuffle-test p = 0.142",
+    "top 10 on the holdout: return 42.1%, Sharpe 0.60, max drawdown -42.5% vs equal-weight 48.2%",
+    "Random-pick test: p(random >= tree portfolio) = 0.218 (3 portfolio sizes tried)",
+    "Block bootstrap, one year: P(loss) 0.37, P(beats equal-weight) 0.35"
+  ],
+  "verdict": "No statistically reliable edge: the results cannot be told apart from luck on these tests. That is a legitimate finding; the next levers are better features and more history."
+}

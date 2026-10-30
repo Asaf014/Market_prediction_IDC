@@ -1,0 +1,8 @@
+,value
+P(loss over the year),0.3665
+median final return,0.09569686651229858
+5th percentile final return,-0.31611838936805725
+expected shortfall (mean of worst 5%),-0.3892478048801422
+median max drawdown,-0.22199201583862305
+P(drawdown worse than 20%),0.5895
+P(beats equal-weight),0.355

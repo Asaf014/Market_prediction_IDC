@@ -1,0 +1,59 @@
+{
+  "features": [
+    "ret_1d",
+    "ret_5d",
+    "ret_10d",
+    "ret_21d",
+    "ret_63d",
+    "mom_12_1",
+    "close_vs_sma10",
+    "close_vs_sma20",
+    "close_vs_sma50",
+    "close_vs_sma200",
+    "sma20_vs_sma50",
+    "rsi_14",
+    "macd_hist",
+    "atr_pct",
+    "vol_10d",
+    "vol_30d",
+    "vol_ratio_10_30",
+    "volume_ratio_20",
+    "log_dollar_vol_20",
+    "range_pct",
+    "gap_pct",
+    "close_location",
+    "dist_52w_high",
+    "dist_52w_low",
+    "bollinger_pos",
+    "mkt_ret_1d",
+    "mkt_ret_5d",
+    "mkt_ret_21d",
+    "mkt_vs_sma200",
+    "rel_mkt_5d",
+    "rel_mkt_21d",
+    "india_vix",
+    "vix_change_5d",
+    "dow",
+    "month"
+  ],
+  "target": "future_return_5d",
+  "best_params": {
+    "max_depth": 2,
+    "max_features": "sqrt",
+    "min_samples_leaf": 100
+  },
+  "split_date": "2024-01-01",
+  "run": "reliance",
+  "test_metrics": {
+    "r2": -0.05300529349368088,
+    "mae": 0.02327313576565498,
+    "rmse": 0.03061762520287361,
+    "directional_acc": 0.5192012288786483,
+    "rank_corr": 0.06396732388827879
+  },
+  "trained_at": "2026-10-30T13:21:56",
+  "versions": {
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5"
+  }
+}
